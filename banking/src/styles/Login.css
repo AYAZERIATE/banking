@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+.lf-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+  font-family: 'DM Sans', sans-serif;
+  padding: 24px 16px;
+}
+
+/* ── Card ── */
+.lf-card {
+  width: 100%;
+  max-width: 390px;
+  background: #111111;
+  border-radius: 20px;
+  padding: 44px 36px 32px;
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.lf-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  background-size: 200% 100%;
+  animation: lf-shimmer 3s ease-in-out infinite;
+}
+
+@keyframes lf-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Logo ── */
+.lf-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 28px;
+}
+
+.lf-logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lf-logo-name {
+  font-size: 17px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* ── Headings ── */
+.lf-title {
+  font-size: 21px;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.lf-sub {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.3);
+  text-align: center;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* ── Social buttons ── */
+.lf-socials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.lf-social-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.09);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s, transform 0.12s;
+}
+
+.lf-social-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+.lf-social-btn:active { transform: translateY(0); }
+
+/* ── Divider ── */
+.lf-divider {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.lf-divider::before,
+.lf-divider::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.lf-divider span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.18);
+  letter-spacing: 0.4px;
+}
+
+/* ── Fields ── */
+.lf-field { margin-bottom: 14px; }
+
+.lf-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.lf-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.32);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.lf-label-row .lf-label { margin-bottom: 0; }
+
+.lf-label-hint {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Inputs ── */
+.lf-input-wrap { position: relative; }
+
+.lf-input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+  transition: color 0.2s;
+}
+
+.lf-input {
+  width: 100%;
+  padding: 11px 38px 11px 36px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+}
+
+.lf-input::placeholder { color: rgba(255, 255, 255, 0.18); font-weight: 300; }
+.lf-input:focus { background: rgba(255, 255, 255, 0.06); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.04); }
+
+/* Validation states */
+.lf-input--valid  { border-color: rgba(52, 211, 153, 0.45); }
+.lf-input--invalid { border-color: rgba(248, 113, 113, 0.4); }
+.lf-input--valid:focus  { box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.07); }
+.lf-input--invalid:focus { box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.07); }
+
+.lf-field-error {
+  font-size: 11.5px;
+  color: rgba(248, 113, 113, 0.8);
+  margin-top: 5px;
+}
+
+/* ── Password toggle ── */
+.lf-toggle-pwd {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  color: rgba(255, 255, 255, 0.22);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.lf-toggle-pwd:hover { color: rgba(255, 255, 255, 0.5); }
+
+/* ── Remember me ── */
+.lf-remember {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 6px 0 18px;
+  cursor: pointer;
+}
+
+.lf-remember input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.lf-remember span {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+/* ── Global error ── */
+.lf-error {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.07);
+  border: 0.5px solid rgba(248, 113, 113, 0.15);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+}
+
+/* ── Submit ── */
+.lf-submit {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 0.5px solid rgba(255, 255, 255, 0.13);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  transition: background 0.2s, border-color 0.2s, transform 0.12s, box-shadow 0.2s;
+}
+
+.lf-submit:not(:disabled):hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+
+.lf-submit:not(:disabled):active { transform: translateY(0); box-shadow: none; }
+.lf-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ── Spinner ── */
+.lf-spinner {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  border-top-color: rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  animation: lf-spin 0.6s linear infinite;
+  display: inline-block;
+}
+
+@keyframes lf-spin { to { transform: rotate(360deg); } }
+
+/* ── Footer links ── */
+.lf-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.lf-footer a {
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.25);
+  text-decoration: none;
+  position: relative;
+  transition: color 0.18s;
+}
+
+.lf-footer a::after {
+  content: '';
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 0; height: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  transition: width 0.22s;
+}
+
+.lf-footer a:hover { color: rgba(255, 255, 255, 0.6); }
+.lf-footer a:hover::after { width: 100%; }
+
+.lf-footer-dot {
+  font-size: 5px;
+  color: rgba(255, 255, 255, 0.12);
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .lf-card { padding: 36px 22px 28px; border-radius: 16px; }
+}

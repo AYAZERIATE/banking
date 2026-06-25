@@ -1,0 +1,298 @@
+.ac-page {
+  padding: 32px 36px;
+  background: #0a0a0a;
+  min-height: 100vh;
+  position: relative;
+}
+
+
+.ac-header { margin-bottom: 24px; }
+.ac-title  { font-size: 20px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.ac-sub    { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+.ac-toast {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: #1a1a1a;
+  border: 0.5px solid rgba(255,255,255,0.1);
+  border-radius: 11px;
+  padding: 11px 16px;
+  font-size: 13px;
+  color: #fff;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+.ac-toast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(52, 211, 153, 0.85);
+  flex-shrink: 0;
+}
+
+.ac-total {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.ac-total-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 8px;
+}
+
+.ac-total-value {
+  font-size: 32px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.ac-total-sub {
+  font-size: 12px;
+  color: rgba(255,255,255,0.25);
+}
+
+.ac-body {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 20px;
+}
+
+.ac-section-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 12px;
+}
+
+.ac-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ac-card {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s;
+}
+
+.ac-card:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.14);
+}
+
+.ac-card.active {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(255,255,255,0.2);
+}
+
+.ac-card-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+
+.ac-card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.07);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.6);
+  flex-shrink: 0;
+}
+
+.ac-card-type    { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8); }
+.ac-card-number  { font-size: 12px; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+.ac-card-balance { font-size: 18px; font-weight: 500; color: #fff; }
+
+.ac-detail-card {
+  background: rgba(255,255,255,0.03);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.ac-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.ac-detail-type   { font-size: 15px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+.ac-detail-number { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+.ac-detail-badge {
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(52,211,153,0.08);
+  border: 0.5px solid rgba(52,211,153,0.2);
+  color: rgba(52,211,153,0.85);
+}
+
+.ac-detail-balance {
+  padding: 20px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.ac-detail-balance-label { font-size: 12px; color: rgba(255,255,255,0.3); margin-bottom: 8px; }
+.ac-detail-balance-value { font-size: 28px; font-weight: 500; color: #fff; }
+
+.ac-actions {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.ac-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, transform 0.12s;
+}
+
+.ac-btn:active { transform: scale(0.98); }
+
+.ac-btn--primary {
+  background: rgba(255,255,255,0.09);
+  border: 0.5px solid rgba(255,255,255,0.15);
+  color: #fff;
+}
+
+.ac-btn--primary:hover {
+  background: rgba(255,255,255,0.14);
+  border-color: rgba(255,255,255,0.22);
+}
+
+.ac-btn--ghost {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.09);
+  color: rgba(255,255,255,0.5);
+}
+
+.ac-btn--ghost:hover {
+  background: rgba(255,255,255,0.07);
+  color: rgba(255,255,255,0.8);
+}
+
+.ac-form {
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.ac-form-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 12px;
+}
+
+.ac-input-wrap {
+  display: flex;
+  align-items: center;
+  background: rgba(255,255,255,0.04);
+  border: 0.5px solid rgba(255,255,255,0.09);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.ac-input-prefix {
+  padding: 10px 12px;
+  font-size: 14px;
+  color: rgba(255,255,255,0.3);
+  border-right: 0.5px solid rgba(255,255,255,0.07);
+}
+
+.ac-input {
+  flex: 1;
+  padding: 10px 13px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+}
+
+.ac-input::placeholder { color: rgba(255,255,255,0.2); }
+
+.ac-form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ac-recent { margin-top: 20px; }
+
+.ac-recent-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.05);
+}
+
+.ac-recent-item:last-child { border-bottom: none; }
+
+.ac-recent-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.ac-recent-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.07);
+  border: 0.5px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.6);
+}
+
+.ac-recent-name   { font-size: 13.5px; color: #fff; margin-bottom: 2px; }
+.ac-recent-date   { font-size: 12px; color: rgba(255,255,255,0.3); }
+
+.ac-recent-amount { font-size: 13.5px; font-weight: 500; }
+.ac-recent-amount.positive { color: rgba(52,211,153,0.9); }
+.ac-recent-amount.negative { color: rgba(248,113,113,0.9); }
+
+@media (max-width: 768px) {
+  .ac-page { padding: 20px 18px; }
+  .ac-body { grid-template-columns: 1fr; }
+}
