@@ -1,0 +1,26 @@
+version = 1
+
+test_patterns = [
+  "**/tests/**"
+]
+
+exclude_patterns = [
+  "**/node_modules/**",
+  "**/vendor/**",
+  "**/dist/**",
+  "**/build/**",
+  "**/storage/**",
+  "**/bootstrap/cache/**",
+]
+
+[[analyzers]]
+name = "javascript"
+enabled = true
+
+[[analyzers]]
+name = "php"
+enabled = true
+
+[[analyzers]]
+name = "test-coverage"
+enabled = true
