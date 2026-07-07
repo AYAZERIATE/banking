@@ -33,7 +33,7 @@ export default function Footer() {
         </div>
 
         <div className="footer-section">
-          <h4>Follow </h4>
+          <h4>Follow</h4>
           <div className="social-links">
             <a href="/" aria-label="Facebook"><FaFacebook /></a>
             <a href="/" aria-label="Twitter"><FaTwitter /></a>
