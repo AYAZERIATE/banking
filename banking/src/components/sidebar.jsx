@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FaHome,
   FaWallet,
@@ -8,8 +8,20 @@ import {
   FaSignOutAlt
 } from "react-icons/fa";
 import "../styles/sidebar.css";
+import { clearToken, logout } from "../api/auth";
 
 export default function Sidebar() {
+  const navigate = useNavigate();
+
+  const handleLogout = async (e) => {
+    e.preventDefault();
+    try {
+      await logout();
+    } catch {}
+    clearToken();
+    navigate("/");
+  };
+
   return (
     <aside className="sidebar">
       <div className="sidebar-header">
@@ -44,11 +56,12 @@ export default function Sidebar() {
       </nav>
 
       <div className="sidebar-footer">
-        <NavLink to="/" className="nav-link logout">
+        <a href="/" onClick={handleLogout} className="nav-link logout">
           <FaSignOutAlt className="nav-icon" />
           <span>Logout</span>
-        </NavLink>
+        </a>
       </div>
     </aside>
   );
 }
+

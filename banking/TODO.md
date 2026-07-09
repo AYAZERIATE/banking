@@ -1,0 +1,13 @@
+- [ ] Update axios client with Sanctum token interceptor
+- [ ] Add ProtectedRoute component
+- [ ] Protect private routes in App.jsx (dashboard/accounts/cards/transactions/settings)
+- [ ] Rewrite Login.jsx to POST /login, store token, show validation errors
+- [ ] Create Register.jsx (if exists) or update registration flow to POST /register and store token
+- [ ] Rewrite Dashboard.jsx to GET /dashboard and render returned values
+- [ ] Rewrite Cards.jsx to GET /cards and wire freeze/unfreeze via PATCH /cards/:id/freeze
+- [ ] Rewrite Transactions.jsx to GET /transactions and keep search/filter UI
+- [ ] Rewrite Accounts.jsx to GET /accounts (backend endpoint currently not confirmed; adjust if needed)
+- [ ] Rewrite Settings.jsx to GET /settings and call update if backend supports it (else keep UI but load from GET)
+- [ ] Update logout: call POST /logout, clear token, redirect to Login
+- [ ] Add loading indicators + graceful API error handling
+

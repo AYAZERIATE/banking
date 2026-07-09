@@ -2,6 +2,7 @@ import { useState, useId } from "react";
 import { FaGoogle, FaApple } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import "../styles/Login.css";
+import { login } from "../api/auth";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -31,15 +32,33 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setTouched({ name: true, password: true });
+
+    // Backend login only needs email + password.
+    // Keep existing UI/validation behavior.
     if (!nameValid || !passwordValid) {
       setGlobalError("Veuillez corriger les erreurs ci-dessus.");
       return;
     }
+
     setGlobalError("");
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 1500)); // simulate request
-    setLoading(false);
-    navigate("/dashboard");
+
+    try {
+      const res = await login({ email: name, password });
+      if (res?.data?.token) {
+        localStorage.setItem("bankToken", res.data.token);
+      }
+      navigate("/dashboard");
+    } catch (err) {
+      const msg =
+        err?.response?.data?.message ||
+        err?.response?.data?.errors?.email?.[0] ||
+        err?.response?.data?.errors?.password?.[0] ||
+        "Connexion impossible";
+      setGlobalError(msg);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (

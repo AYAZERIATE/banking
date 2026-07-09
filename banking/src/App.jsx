@@ -6,7 +6,9 @@ import Dashboard from './pages/Dashboard';
 import Accounts from './pages/accounts';
 import Cards from './pages/cards';
 import Login from './pages/Login';
+import Register from './pages/Register';
 import Forget from './pages/forget';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
   return (
@@ -14,12 +16,49 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Login />} />
+          <Route path="register" element={<Register />} />
           <Route path="forget" element={<Forget />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="settings" element={<Settings />} />
-          <Route path="accounts" element={<Accounts />} />
-          <Route path="transactions" element={<Transactions />} />
-          <Route path="cards" element={<Cards />} />
+
+          <Route
+            path="dashboard"
+            element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="settings"
+            element={
+              <ProtectedRoute>
+                <Settings />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="accounts"
+            element={
+              <ProtectedRoute>
+                <Accounts />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="transactions"
+            element={
+              <ProtectedRoute>
+                <Transactions />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="cards"
+            element={
+              <ProtectedRoute>
+                <Cards />
+              </ProtectedRoute>
+            }
+          />
         </Route>
       </Routes>
     </Router>
